@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Anyone authenticated can read/write to any space.
+    // The space CODE is the access boundary — only people
+    // who know the code can reach this document.
+    match /spaces/{spaceCode} {
+      allow read, write: if request.auth != null;
+
+      match /entries/{entryId} {
+        allow read: if request.auth != null;
+        // Only create — no editing or deleting entries after the fact
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasAll(['type','cat','note','person','date','ts'])
+          && request.resource.data.type in ['appr','griev']
+          && request.resource.data.person in ['A','B'];
+        allow update, delete: if false;
+      }
+    }
+  }
+}

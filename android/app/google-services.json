@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "937909014806",
+    "project_id": "twotruths-8f808",
+    "storage_bucket": "twotruths-8f808.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:937909014806:android:633625b79aa30c683fc037",
+        "android_client_info": {
+          "package_name": "com.sachin.tt"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "937909014806-1o754vihlkrg2531h850h4q8joa96e08.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sachin.tt",
+            "certificate_hash": "407274a6eb68751ef097cf70ec00b712914126bb"
+          }
+        },
+        {
+          "client_id": "937909014806-0ufhtjnnqffkthqbhkqina49joeg9u4d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUOAw8q6XN51DTH0-PpLoRB8rhVazxI08"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "937909014806-0ufhtjnnqffkthqbhkqina49joeg9u4d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "937909014806-j6si9jub8mpd90nmptp4blm3vcc9ffhi.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.twoTruths"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
