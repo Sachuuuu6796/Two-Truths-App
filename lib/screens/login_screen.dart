@@ -35,16 +35,41 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Spacer(),
-                Text('Two\nTruths.', style: GoogleFonts.fraunces(
-                  fontSize: 48,
-                  fontWeight: FontWeight.w600,
-                  height: 1.1,
-                  color: kInk,
-                )),
+                Text(
+                  'Two\nTruths.',
+                  style: GoogleFonts.fraunces(
+                    fontSize: 48,
+                    fontWeight: FontWeight.w600,
+                    height: 1.1,
+                    color: kInk,
+                  ),
+                ),
                 const SizedBox(height: 16),
                 Text(
                   'A quiet, private notebook for two people. Log a small grievance or something you appreciated each day. Only patterns surface — never the raw entries.',
-                  style: GoogleFonts.inter(fontSize: 15, color: kInkSoft, height: 1.55),
+                  style: GoogleFonts.inter(
+                      fontSize: 15, color: kInkSoft, height: 1.55),
+                ),
+                const SizedBox(height: 12),
+                // Encryption badge
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: kMistDim,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: kLine),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.lock_rounded, size: 14, color: kGood),
+                      const SizedBox(width: 6),
+                      Text(
+                        'End-to-end encrypted — even we can\'t read your entries',
+                        style: GoogleFonts.inter(fontSize: 11.5, color: kInkSoft),
+                      ),
+                    ],
+                  ),
                 ),
                 const Spacer(),
                 if (_error != null) ...[
@@ -58,28 +83,33 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: _loading ? null : _signIn,
                     icon: _loading
                         ? const SizedBox(
-                            height: 18, width: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: kPaper),
+                            height: 18,
+                            width: 18,
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2, color: kPaper),
                           )
-                        : Icon(Icons.login_rounded, size: 20, color: kPaper),
+                        : const Icon(Icons.login_rounded, size: 20, color: kPaper),
                     label: Text(
                       _loading ? 'Signing in…' : 'Continue with Google',
-                      style: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 15),
+                      style: GoogleFonts.inter(
+                          fontWeight: FontWeight.w600, fontSize: 15),
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: kInk,
                       foregroundColor: kPaper,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
                       elevation: 0,
                     ),
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Your entries are private to your space. We use Google only to identify you — no data is shared.',
+                  'Your entries are encrypted on your device before being stored. We use Google only to identify you.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(fontSize: 11.5, color: kInkSoft, height: 1.4),
+                  style: GoogleFonts.inter(
+                      fontSize: 11.5, color: kInkSoft, height: 1.4),
                 ),
               ],
             ),
