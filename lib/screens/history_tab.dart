@@ -52,7 +52,7 @@ class _HistoryTabState extends State<HistoryTab> {
               child: const Text('Cancel')),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: Text('Sign out',
+              child: const Text('Sign out',
                   style: TextStyle(color: kDanger))),
         ],
       ),

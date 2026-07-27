@@ -46,17 +46,26 @@ class SpaceConfig {
   final String spaceName;
   final String nameA;
   final String nameB;
+  // Firebase UID of whoever claimed each role — null until claimed.
+  // Bound permanently on first claim so the two roles can never collide
+  // or be reassigned to someone else.
+  final String? claimedByA;
+  final String? claimedByB;
 
   SpaceConfig({
     required this.spaceName,
     required this.nameA,
     required this.nameB,
+    this.claimedByA,
+    this.claimedByB,
   });
 
   factory SpaceConfig.fromMap(Map<String, dynamic> d) => SpaceConfig(
     spaceName: d['spaceName'] ?? 'Two Truths',
     nameA: d['nameA'] ?? 'Person A',
     nameB: d['nameB'] ?? 'Person B',
+    claimedByA: d['claimedByA'],
+    claimedByB: d['claimedByB'],
   );
 
   Map<String, dynamic> toMap() => {

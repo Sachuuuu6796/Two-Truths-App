@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../constants.dart';
-import '../services/auth_service.dart';
 import '../services/identity_service.dart';
 import 'today_tab.dart';
 import 'week_tab.dart';
@@ -19,11 +18,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
-  final _auth = AuthService();
-
-  String get _partnerName => widget.identity.role == 'A'
-      ? '' // We don't have cfg here — show space code instead
-      : '';
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -44,8 +38,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ],
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(1),
+          bottom: const PreferredSize(
+            preferredSize: Size.fromHeight(1),
             child: Divider(height: 1, color: kLine),
           ),
         ),
@@ -129,11 +123,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _copyCode(BuildContext ctx) async {
     await Clipboard.setData(ClipboardData(text: widget.identity.spaceCode));
-    if (ctx.mounted) {
-      Navigator.pop(ctx);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Code copied'), behavior: SnackBarBehavior.floating),
-      );
-    }
+    if (!ctx.mounted) return;
+    Navigator.pop(ctx);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Code copied'), behavior: SnackBarBehavior.floating),
+    );
   }
 }

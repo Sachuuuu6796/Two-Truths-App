@@ -1,30 +1,17 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:two_truths/main.dart';
+import 'package:two_truths/services/encryption_service.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('EncryptionService round-trips a value under a given space code', () {
+    final enc = EncryptionService('ABC-123');
+    final cipher = enc.encryptField('hello');
+    expect(cipher, isNot('hello'));
+    expect(enc.decryptField(cipher), 'hello');
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('EncryptionService cannot decrypt with the wrong space code', () {
+    final cipher = EncryptionService('ABC-123').encryptField('secret note');
+    final wrong = EncryptionService('XYZ-999').decryptField(cipher);
+    expect(wrong, isNot('secret note'));
   });
 }

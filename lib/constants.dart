@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 
 // ── Colours ──────────────────────────────────────────────────────────────────
@@ -61,7 +62,6 @@ const kApprTemplates = {
 // ── Week helpers ──────────────────────────────────────────────────────────────
 String getWeekId(DateTime d) {
   final date = DateTime.utc(d.year, d.month, d.day);
-  final day = (date.weekday) % 7; // Mon=0
   final adjusted = date.subtract(Duration(days: (date.weekday - 1) % 7));
   final firstDayOfYear = DateTime.utc(adjusted.year, 1, 1);
   final weekNum = ((adjusted.difference(firstDayOfYear).inDays) / 7).floor() + 1;
@@ -86,11 +86,12 @@ String formatWeekRange(String weekId) {
 }
 
 // ── Space code generator ───────────────────────────────────────────────────
+// This code is the sole access credential for a space, so it must come from
+// a cryptographically secure source — not a timestamp-derived value.
 String genSpaceCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  final rand = List.generate(6, (_) {
-    final idx = DateTime.now().microsecondsSinceEpoch % chars.length;
-    return chars[(idx + _.hashCode.abs()) % chars.length];
-  });
-  return '${rand.sublist(0, 3).join('')}-${rand.sublist(3).join('')}';
+  final rand = Random.secure();
+  final code =
+      List.generate(6, (_) => chars[rand.nextInt(chars.length)]).join();
+  return '${code.substring(0, 3)}-${code.substring(3)}';
 }

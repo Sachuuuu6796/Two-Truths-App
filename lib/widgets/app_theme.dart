@@ -4,7 +4,7 @@ import '../constants.dart';
 
 ThemeData buildTheme() => ThemeData(
       scaffoldBackgroundColor: kPaper,
-      colorScheme: ColorScheme.light(
+      colorScheme: const ColorScheme.light(
         primary: kInk,
         secondary: kStorm,
         surface: kPaper,

@@ -29,15 +29,10 @@ class _TodayTabState extends State<TodayTab> {
   }
 
   Future<void> _loadTodayCount() async {
-    final weekId = getWeekId(DateTime.now());
-    _fs.weekEntriesStream(widget.identity.spaceCode, weekId).listen((entries) {
-      if (mounted) {
-        setState(() {
-          _todayCount = entries
-              .where((e) => e.date == todayStr() && e.person == widget.identity.role)
-              .length;
-        });
-      }
+    _fs
+        .todayCountStream(widget.identity.spaceCode, todayStr(), widget.identity.role)
+        .listen((count) {
+      if (mounted) setState(() => _todayCount = count);
     });
   }
 

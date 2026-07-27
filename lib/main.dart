@@ -36,7 +36,6 @@ class _Root extends StatefulWidget {
 
 class _RootState extends State<_Root> {
   final _auth = AuthService();
-  final _ids = IdentityService();
 
   @override
   Widget build(BuildContext context) => StreamBuilder<User?>(

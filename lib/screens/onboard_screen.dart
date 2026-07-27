@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../constants.dart';
 import '../models/entry.dart';
+import '../services/auth_service.dart';
 import '../services/firestore_service.dart';
 import '../services/identity_service.dart';
 import '../widgets/app_theme.dart';
@@ -20,6 +21,7 @@ class OnboardScreen extends StatefulWidget {
 class _OnboardScreenState extends State<OnboardScreen> {
   final _fs = FirestoreService();
   final _ids = IdentityService();
+  final _auth = AuthService();
 
   OnboardStep _step = OnboardStep.start;
   bool _loading = false;
@@ -43,13 +45,25 @@ class _OnboardScreenState extends State<OnboardScreen> {
     if (_youCtrl.text.trim().isEmpty || _themCtrl.text.trim().isEmpty) return;
     setState(() { _loading = true; _error = null; });
     try {
-      final code = genSpaceCode();
       final cfg = SpaceConfig(
         spaceName: _spaceCtrl.text.trim().isEmpty ? 'Two Truths' : _spaceCtrl.text.trim(),
         nameA: _youCtrl.text.trim(),
         nameB: _themCtrl.text.trim(),
       );
-      await _fs.createSpace(code, cfg);
+      final uid = _auth.currentUser!.uid;
+      // Space codes are random; collisions should be exceedingly rare, but
+      // retry with a fresh code rather than ever overwriting someone else's
+      // space.
+      var code = genSpaceCode();
+      for (var attempt = 0; ; attempt++) {
+        try {
+          await _fs.createSpace(code, cfg, uid);
+          break;
+        } on SpaceCodeCollisionException {
+          if (attempt >= 4) rethrow;
+          code = genSpaceCode();
+        }
+      }
       await _ids.save(Identity(spaceCode: code, role: 'A', name: cfg.nameA));
       setState(() {
         _createdCode = code;
@@ -84,8 +98,22 @@ class _OnboardScreenState extends State<OnboardScreen> {
   Future<void> _pickRole(String role) async {
     final cfg = _joinConfig!;
     final name = role == 'A' ? cfg.nameA : cfg.nameB;
-    await _ids.save(Identity(spaceCode: _joinCode, role: role, name: name));
-    widget.onDone();
+    setState(() { _loading = true; _error = null; });
+    try {
+      final uid = _auth.currentUser!.uid;
+      await _fs.claimRole(_joinCode, role, uid);
+      await _ids.save(Identity(spaceCode: _joinCode, role: role, name: name));
+      widget.onDone();
+    } on RoleTakenException {
+      setState(() {
+        _error = '$name has already been claimed on another device. '
+            'Pick the other name, or double-check the code with your partner.';
+      });
+    } catch (e) {
+      setState(() => _error = 'Something went wrong. Try again.');
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override
@@ -236,11 +264,23 @@ class _OnboardScreenState extends State<OnboardScreen> {
         Text('Which one are you?', style: GoogleFonts.inter(fontSize: 14, color: kInkSoft)),
         const SizedBox(height: 24),
         Row(children: [
-          Expanded(child: _RoleCard(name: cfg.nameA, onTap: () => _pickRole('A'))),
+          Expanded(child: _RoleCard(
+            name: cfg.nameA,
+            taken: _isTakenByOther(cfg.claimedByA),
+            onTap: _loading ? null : () => _pickRole('A'),
+          )),
           const SizedBox(width: 12),
-          Expanded(child: _RoleCard(name: cfg.nameB, onTap: () => _pickRole('B'))),
+          Expanded(child: _RoleCard(
+            name: cfg.nameB,
+            taken: _isTakenByOther(cfg.claimedByB),
+            onTap: _loading ? null : () => _pickRole('B'),
+          )),
         ]),
         const SizedBox(height: 16),
+        if (_error != null) ...[
+          Text(_error!, style: GoogleFonts.inter(fontSize: 12.5, color: kDanger, height: 1.4)),
+          const SizedBox(height: 10),
+        ],
         Text(
           'Not ${cfg.nameA} or ${cfg.nameB}? Double-check the code with whoever sent it.',
           style: GoogleFonts.inter(fontSize: 11.5, color: kInkSoft, height: 1.4),
@@ -248,6 +288,12 @@ class _OnboardScreenState extends State<OnboardScreen> {
       ],
     );
   }
+
+  // A role is "taken" from this device's perspective if someone else's
+  // account already claimed it — not if it's this account re-claiming its
+  // own role (e.g. reinstalling and rejoining).
+  bool _isTakenByOther(String? claimedBy) =>
+      claimedBy != null && claimedBy != _auth.currentUser?.uid;
 }
 
 class _ChoiceCard extends StatelessWidget {
@@ -277,20 +323,30 @@ class _ChoiceCard extends StatelessWidget {
 
 class _RoleCard extends StatelessWidget {
   final String name;
-  final VoidCallback onTap;
-  const _RoleCard({required this.name, required this.onTap});
+  final bool taken;
+  final VoidCallback? onTap;
+  const _RoleCard({required this.name, required this.taken, required this.onTap});
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 22),
-          decoration: BoxDecoration(
-            border: Border.all(color: kLine, width: 1.5),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Center(
-            child: Text(name, style: GoogleFonts.fraunces(fontSize: 18, color: kInk)),
+        onTap: taken ? null : onTap,
+        child: Opacity(
+          opacity: taken ? 0.45 : 1,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 22),
+            decoration: BoxDecoration(
+              border: Border.all(color: kLine, width: 1.5),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Center(
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(name, style: GoogleFonts.fraunces(fontSize: 18, color: kInk)),
+                if (taken) ...[
+                  const SizedBox(height: 4),
+                  Text('Already claimed', style: GoogleFonts.inter(fontSize: 11, color: kInkSoft)),
+                ],
+              ]),
+            ),
           ),
         ),
       );
