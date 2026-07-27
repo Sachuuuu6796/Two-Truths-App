@@ -1,6 +1,6 @@
 # Privacy Policy — Two Truths
 
-_Last updated: [DATE]_
+_Last updated: July 27, 2026_
 
 Two Truths ("the app") is a private journaling app for two people ("a space")
 to log brief notes about appreciation and grievances, and see weekly
@@ -18,8 +18,7 @@ patterns. This policy explains what data the app collects and how it's used.
 - **Journal entries**: the category, type (appreciation/grievance), date,
   and any note you write. The category and note text are encrypted on your
   device before being sent to our database, using a key derived from your
-  space's private code — [Anthropic/Google/Firebase or your operator name]
-  cannot read this content.
+  space's private code — we cannot read this content.
 
 ## How we use it
 
@@ -41,7 +40,7 @@ terms. See Google's privacy policy: https://policies.google.com/privacy
 Journal entries cannot be edited or deleted individually once logged, by
 design — this keeps the weekly pattern view honest. If you want your space's
 data deleted entirely, or your account removed, contact us at
-**[SUPPORT EMAIL]** and we will delete it within [X] days.
+**s96sachin@gmail.com** and we will delete it within 30 days.
 
 ## Children
 
@@ -55,4 +54,4 @@ updated "Last updated" date.
 
 ## Contact
 
-Questions about this policy: **[SUPPORT EMAIL]**
+Questions about this policy: **s96sachin@gmail.com**
