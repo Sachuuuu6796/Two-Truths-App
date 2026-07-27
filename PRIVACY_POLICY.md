@@ -40,7 +40,7 @@ terms. See Google's privacy policy: https://policies.google.com/privacy
 Journal entries cannot be edited or deleted individually once logged, by
 design — this keeps the weekly pattern view honest. If you want your space's
 data deleted entirely, or your account removed, contact us at
-**s96sachin@gmail.com** and we will delete it within 30 days.
+**mcraneorigami@gmail.com** and we will delete it within 30 days.
 
 ## Children
 
@@ -54,4 +54,4 @@ updated "Last updated" date.
 
 ## Contact
 
-Questions about this policy: **s96sachin@gmail.com**
+Questions about this policy: **mcraneorigami@gmail.com**
