@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../constants.dart';
+import '../models/entry.dart';
+import '../services/firestore_service.dart';
 import '../services/identity_service.dart';
 import 'today_tab.dart';
 import 'week_tab.dart';
@@ -18,11 +20,21 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
+  final _fs = FirestoreService();
+  SpaceConfig? _config;
+
+  @override
+  void initState() {
+    super.initState();
+    _fs.getConfig(widget.identity.spaceCode).then((cfg) {
+      if (mounted) setState(() => _config = cfg);
+    });
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
-          title: Text('Two Truths.',
+          title: Text('Two Truths',
               style: GoogleFonts.fraunces(fontSize: 20, fontWeight: FontWeight.w600)),
           actions: [
             Padding(
@@ -38,9 +50,26 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ],
-          bottom: const PreferredSize(
-            preferredSize: Size.fromHeight(1),
-            child: Divider(height: 1, color: kLine),
+          bottom: PreferredSize(
+            preferredSize: Size.fromHeight(
+                _config != null && _config!.spaceName.isNotEmpty ? 25 : 1),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (_config != null && _config!.spaceName.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(_config!.spaceName,
+                        style: GoogleFonts.fraunces(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          fontStyle: FontStyle.italic,
+                          color: kInkSoft,
+                        )),
+                  ),
+                const Divider(height: 1, color: kLine),
+              ],
+            ),
           ),
         ),
         body: IndexedStack(
