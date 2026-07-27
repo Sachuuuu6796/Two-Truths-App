@@ -60,13 +60,15 @@ class _LoginScreenState extends State<LoginScreen> {
                     border: Border.all(color: kLine),
                   ),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Icon(Icons.lock_rounded, size: 14, color: kGood),
                       const SizedBox(width: 6),
-                      Text(
-                        'End-to-end encrypted — even we can\'t read your entries',
-                        style: GoogleFonts.inter(fontSize: 11.5, color: kInkSoft),
+                      Expanded(
+                        child: Text(
+                          'End-to-end encrypted — even we can\'t read your entries',
+                          style: GoogleFonts.inter(fontSize: 11.5, color: kInkSoft),
+                        ),
                       ),
                     ],
                   ),

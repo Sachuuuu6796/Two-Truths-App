@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "937909014806-00grfa3nsp930glnh7cphk074b36jmnm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sachin.tt",
+            "certificate_hash": "2f99681235fd9ffd7e639f2cd8475857fbced492"
+          }
+        },
+        {
           "client_id": "937909014806-1o754vihlkrg2531h850h4q8joa96e08.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

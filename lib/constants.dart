@@ -60,12 +60,17 @@ const kApprTemplates = {
 };
 
 // ── Week helpers ──────────────────────────────────────────────────────────────
+// Week numbering is anchored the same way formatWeekRange() reconstructs a
+// Monday from a week number below (firstDayOfYear.weekday offset baked into
+// the count) — the two must stay consistent, or a week's entries get queried
+// under the wrong date range.
 String getWeekId(DateTime d) {
   final date = DateTime.utc(d.year, d.month, d.day);
-  final adjusted = date.subtract(Duration(days: (date.weekday - 1) % 7));
-  final firstDayOfYear = DateTime.utc(adjusted.year, 1, 1);
-  final weekNum = ((adjusted.difference(firstDayOfYear).inDays) / 7).floor() + 1;
-  return '${adjusted.year}-W${weekNum.toString().padLeft(2, '0')}';
+  final firstDayOfYear = DateTime.utc(date.year, 1, 1);
+  final weekNum =
+      ((date.difference(firstDayOfYear).inDays + firstDayOfYear.weekday - 1) / 7)
+          .floor() + 1;
+  return '${date.year}-W${weekNum.toString().padLeft(2, '0')}';
 }
 
 String todayStr() {

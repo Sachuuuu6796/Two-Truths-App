@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../constants.dart';
 import '../models/entry.dart';
 import 'encryption_service.dart';
 
@@ -160,21 +161,10 @@ class FirestoreService {
       final parts = e.date.split('-');
       final d = DateTime(
           int.parse(parts[0]), int.parse(parts[1]), int.parse(parts[2]));
-      final wid = _getWeekId(d);
+      final wid = getWeekId(d);
       byWeek[wid] ??= [];
       byWeek[wid]!.add(e);
     }
     return byWeek;
-  }
-
-  String _getWeekId(DateTime d) {
-    final date = DateTime.utc(d.year, d.month, d.day);
-    final firstDayOfYear = DateTime.utc(date.year, 1, 1);
-    final weekNum =
-        ((date.difference(firstDayOfYear).inDays + firstDayOfYear.weekday - 1) /
-                7)
-            .floor() +
-            1;
-    return '${date.year}-W${weekNum.toString().padLeft(2, '0')}';
   }
 }
