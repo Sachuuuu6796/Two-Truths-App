@@ -30,6 +30,14 @@
           }
         },
         {
+          "client_id": "937909014806-j8vtv7ob15qaosv690ov6f2m4cagqgmd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sachin.tt",
+            "certificate_hash": "706cebb5540b2aa1c32cf366930de11c638e7652"
+          }
+        },
+        {
           "client_id": "937909014806-0ufhtjnnqffkthqbhkqina49joeg9u4d.apps.googleusercontent.com",
           "client_type": 3
         }
